@@ -5,17 +5,22 @@ export class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status }
 }
 
-async function request(method, path, body) {
+async function request(method, path, body, timeoutMs = 20000) {
   let res
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), timeoutMs)
   try {
     res = await fetch(`${BASE}/api${path}`, {
       method,
+      signal: ctl.signal,
       headers: { 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
+    clearTimeout(timer)
     throw new ApiError(0, 'Could not reach the server. Please try again, or use WhatsApp.')
   }
+  clearTimeout(timer)
   if (res.status === 204) return null
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {

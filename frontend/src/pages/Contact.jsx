@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import PageHead from '../components/PageHead'
 import { Field, inputCls, btnPrimary } from '../components/Field'
 import { PRODUCTS, SITE, waLink } from '../data/site'
+import { api } from '../lib/api'
 import { usePage } from '../lib/usePage'
 
 const empty = { name: '', phone: '', email: '', kind: 'enquiry', productId: '', occasion: '', quantity: '', neededBy: '', message: '', website: '' }
@@ -11,15 +12,33 @@ export default function Contact() {
   const [f, setF] = useState(empty)
   const [state, setState] = useState({ status: 'idle', error: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  useEffect(() => { api.get('/health').catch(() => {}) }, []) // wake the free server while the visitor fills the form
   const prod = PRODUCTS.find((p) => p.id === f.productId)
 
   const wa = waLink(`Namaste Srajan-Sanduk! I am ${f.name || '(name)'}.\n\n${f.kind === 'custom' ? 'Custom order' : f.kind === 'bulk' ? 'Bulk order' : 'Enquiry'}${prod ? `: ${prod.name}` : ''}\n${f.occasion ? `Occasion: ${f.occasion}\n` : ''}${f.quantity ? `Quantity: ${f.quantity}\n` : ''}${f.neededBy ? `Needed by: ${f.neededBy}\n` : ''}\n${f.message}`)
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault()
-    if (f.website) return // honeypot
-    window.open(wa, '_blank', 'noopener')
-    setState({ status: 'sent', error: '' })
+    setState({ status: 'sending', error: '' })
+    const body = { name: f.name, phone: f.phone, message: f.message, kind: f.kind, website: f.website }
+    if (f.email) body.email = f.email
+    if (f.productId) body.productId = f.productId
+    if (f.occasion) body.occasion = f.occasion
+    if (f.quantity) body.quantity = Number(f.quantity)
+    if (f.neededBy) body.neededBy = f.neededBy
+    try {
+      await api.post('/enquiries', body)
+      setState({ status: 'sent', error: '' })
+      setF(empty)
+    } catch (err) {
+      // Server unreachable or slow: hand the enquiry to WhatsApp so it is never lost.
+      if (err.status === 0 || err.status >= 500) {
+        window.open(wa, '_blank', 'noopener')
+        setState({ status: 'fallback', error: '' })
+      } else {
+        setState({ status: 'error', error: err.message })
+      }
+    }
   }
 
   return (
@@ -36,7 +55,9 @@ export default function Contact() {
         </aside>
 
         <form onSubmit={submit} className="space-y-4 rounded-3xl border border-gold/30 bg-maroon/60 p-6 md:col-span-3" noValidate={false}>
-          {state.status === 'sent' && <p role="status" className="rounded-xl bg-leaf/30 p-3">WhatsApp has opened with your details filled in. Press send there and we will reply soon.</p>}
+          {state.status === 'sent' && <p role="status" className="rounded-xl bg-leaf/30 p-3">Thank you! Your enquiry has reached us. We will reply soon.</p>}
+          {state.status === 'fallback' && <p role="status" className="rounded-xl bg-leaf/30 p-3">WhatsApp has opened with your details filled in. Press send there and we will reply soon.</p>}
+          {state.status === 'error' && <p role="alert" className="rounded-xl bg-rani/25 p-3">{state.error}</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Your name" id="c-name"><input id="c-name" required maxLength={80} className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" /></Field>
             <Field label="Phone / WhatsApp" id="c-phone"><input id="c-phone" required type="tel" pattern="[0-9+\- ]{7,20}" title="7 to 20 digits" className={inputCls} value={f.phone} onChange={set('phone')} autoComplete="tel" /></Field>
@@ -54,7 +75,8 @@ export default function Contact() {
           <Field label="Message" id="c-msg"><textarea id="c-msg" required rows={4} maxLength={2000} className={inputCls} value={f.message} onChange={set('message')} placeholder="Colour, size, style, anything that helps" /></Field>
           <div aria-hidden="true" className="absolute -left-[9999px]"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
           <div className="flex flex-wrap gap-3">
-            <button className={btnPrimary}>Send enquiry on WhatsApp</button>
+            <button className={btnPrimary} disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+            <a href={wa} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border-2 border-[#25D366] px-6 py-3 font-medium text-[#25D366] hover:bg-[#25D366]/10">Send on WhatsApp instead</a>
           </div>
         </form>
       </div>

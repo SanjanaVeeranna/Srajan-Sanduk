@@ -41,7 +41,7 @@ npm run dev
 ```
 
 In dev, Vite proxies `/api` to the backend, so no extra setup is needed.
-The site works without the backend too: browsing and WhatsApp ordering are static. The enquiry form needs the API (it offers a WhatsApp fallback if the server is unreachable).
+The site works without the backend too: browsing and WhatsApp ordering are static, and the enquiry form falls back to WhatsApp if the API is unreachable. Production builds call the backend set in `frontend/.env.production` (`VITE_API_URL`).
 
 ## Pages
 
