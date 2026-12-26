@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #1A0A12;
+  --color-maroon: #330D20;
+  --color-wine: #5A1530;
+  --color-rani: #D6336C;
+  --color-saffron: #F29A1F;
+  --color-marigold: #F6B93B;
+  --color-turq: #1FA7A0;
+  --color-leaf: #3E8E41;
+  --color-gold: #E0AE4E;
+  --color-ivory: #FBEFD9;   /* cream text */
+  --color-plum: #2A0A18;    /* dark text used on bright buttons */
+  --color-wood: #7A3B33;
+  --color-wood-dark: #2A0F14;
+  --font-display: "Yatra One", "Hind", serif;
+  --font-body: "Hind", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+/* bandhani: clusters of tiny tied dots */
+:root {
+  --dot: #FBEFD9;
+  --bandhani-tile:
+    radial-gradient(circle at 50% 50%, var(--dot) 2.2px, transparent 2.7px),
+    radial-gradient(circle at 50% 22%, var(--dot) 1.5px, transparent 2px),
+    radial-gradient(circle at 50% 78%, var(--dot) 1.5px, transparent 2px),
+    radial-gradient(circle at 22% 50%, var(--dot) 1.5px, transparent 2px),
+    radial-gradient(circle at 78% 50%, var(--dot) 1.5px, transparent 2px),
+    radial-gradient(circle at 0 0, var(--dot) 1.2px, transparent 1.7px),
+    radial-gradient(circle at 100% 100%, var(--dot) 1.2px, transparent 1.7px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-night);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(214,51,108,.16) 2px, transparent 2.6px),
+    radial-gradient(circle at 50% 25%, rgba(242,154,31,.12) 1.4px, transparent 2px),
+    radial-gradient(circle at 50% 75%, rgba(242,154,31,.12) 1.4px, transparent 2px),
+    radial-gradient(circle at 25% 50%, rgba(242,154,31,.12) 1.4px, transparent 2px),
+    radial-gradient(circle at 75% 50%, rgba(242,154,31,.12) 1.4px, transparent 2px);
+  background-size: 44px 44px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 400; }
+
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+
+/* stitched edge */
+.stitched { border: 1px dashed rgba(224,174,78,.45); }
+.stitched-in { outline: 1px dashed rgba(224,174,78,.3); outline-offset: -8px; }
+
+/* bandhani border strip */
+.blockprint, .bandhani {
+  background-color: var(--color-rani);
+  background-image: var(--bandhani-tile);
+  background-size: 26px 26px;
+}
+.blockprint { height: 18px; border-block: 2px solid var(--color-gold); background-size: 18px 18px; opacity: .9; }
+.bandhani-saffron { background-color: var(--color-saffron); }
+.bandhani-turq { background-color: var(--color-turq); }
+.bandhani-indigo { background-color: #3b1f6b; }
+.spin-slow { animation: spin 90s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* wooden surface */
+.wood {
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #8a4339, #6a312e);
+}
+
+/* motion */
+@keyframes sway { 0%,100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+@keyframes flicker { 0%,100% { opacity: .9; transform: scale(1); } 40% { opacity: 1; transform: scale(1.12); } 70% { opacity: .78; transform: scale(.94); } }
+@keyframes fall { 0% { transform: translate3d(0,-10vh,0) rotate(0); opacity: 0; } 10% { opacity: .85; } 100% { transform: translate3d(var(--dx),110vh,0) rotate(540deg); opacity: 0; } }
+
+.sway { animation: sway 5s ease-in-out infinite; transform-origin: 50% 0; }
+.flicker { animation: flicker 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.petal { position: fixed; top: 0; pointer-events: none; z-index: 5; animation: fall linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sway, .flicker, .spin-slow { animation: none; }
+  .petal { display: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* each home section fills one screen */
+.screen { min-height: calc(100svh - 61px); display: flex; flex-direction: column; justify-content: center; }
+.screen > * { width: 100%; }
+
+input, select, textarea { color-scheme: dark; }
