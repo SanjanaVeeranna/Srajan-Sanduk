@@ -1,7 +1,7 @@
 # Srajan-Sanduk
 
 A handmade-puja-essentials website. React + Vite frontend, FastAPI backend.
-Visitors browse, then order through WhatsApp (product details pre-filled) or the enquiry form. No online payment yet.
+Visitors browse, then order through an Instagram message (product details copied to paste) or the enquiry form. No online payment yet.
 
 ```
 frontend/   React, Vite, React Router, Tailwind CSS v4, Framer Motion
@@ -13,7 +13,7 @@ backend/    FastAPI, SQLAlchemy, Pydantic, pytest  (see backend/README.md)
 Open `frontend/src/data/site.js`. It holds the contact details, categories, products, FAQs and testimonials.
 Before you go live, review:
 
-- Contact details (`SITE.whatsapp` is digits only, with country code; also `phone`, `location`)
+- Contact details (`SITE.instagram`, `instagramUrl`, `dmUrl`, `location`)
 - Product names and descriptions
 - Testimonials: the "Kind words" section stays hidden until you add real customer words to `TESTIMONIALS`
 - The founder story on `/story` (`frontend/src/pages/Story.jsx`)
@@ -41,7 +41,7 @@ npm run dev
 ```
 
 In dev, Vite proxies `/api` to the backend, so no extra setup is needed.
-The site works without the backend too: browsing and WhatsApp ordering are static, and the enquiry form falls back to WhatsApp if the API is unreachable. Production builds call the backend set in `frontend/.env.production` (`VITE_API_URL`).
+The site works without the backend too: browsing and Instagram ordering are static, and the enquiry form falls back to Instagram if the API is unreachable. Production builds call the backend set in `frontend/.env.production` (`VITE_API_URL`).
 
 ## Pages
 
@@ -56,5 +56,5 @@ The site works without the backend too: browsing and WhatsApp ordering are stati
 
 ## Notes
 
-- Supabase is used as the managed Postgres database (via the connection string). There are no user accounts: visitors browse and order through WhatsApp or the enquiry form.
+- Supabase is used as the managed Postgres database (via the connection string). There are no user accounts: visitors browse and order through Instagram or the enquiry form.
 - The pooja-thali illustration is a visual guide; finished pieces are made by hand.

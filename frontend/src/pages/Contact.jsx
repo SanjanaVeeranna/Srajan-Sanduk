@@ -1,21 +1,21 @@
 import { useState, useEffect } from 'react'
 import PageHead from '../components/PageHead'
 import { Field, inputCls, btnPrimary } from '../components/Field'
-import { PRODUCTS, SITE, waLink } from '../data/site'
+import { PRODUCTS, SITE, igLink } from '../data/site'
 import { api } from '../lib/api'
 import { usePage } from '../lib/usePage'
 
 const empty = { name: '', phone: '', email: '', kind: 'enquiry', productId: '', occasion: '', quantity: '', neededBy: '', message: '', website: '' }
 
 export default function Contact() {
-  usePage('Contact & Custom Order', 'Send an enquiry or a custom order request to Srajan-Sanduk, or message us on WhatsApp.')
+  usePage('Contact & Custom Order', 'Send an enquiry or a custom order request to Srajan-Sanduk, or message us on Instagram.')
   const [f, setF] = useState(empty)
   const [state, setState] = useState({ status: 'idle', error: '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   useEffect(() => { api.get('/health').catch(() => {}) }, []) // wake the free server while the visitor fills the form
   const prod = PRODUCTS.find((p) => p.id === f.productId)
 
-  const wa = waLink(`Namaste Srajan-Sanduk! I am ${f.name || '(name)'}.\n\n${f.kind === 'custom' ? 'Custom order' : f.kind === 'bulk' ? 'Bulk order' : 'Enquiry'}${prod ? `: ${prod.name}` : ''}\n${f.occasion ? `Occasion: ${f.occasion}\n` : ''}${f.quantity ? `Quantity: ${f.quantity}\n` : ''}${f.neededBy ? `Needed by: ${f.neededBy}\n` : ''}\n${f.message}`)
+  const ig = igLink(`Namaste Srajan-Sanduk! I am ${f.name || '(name)'}.\n\n${f.kind === 'custom' ? 'Custom order' : f.kind === 'bulk' ? 'Bulk order' : 'Enquiry'}${prod ? `: ${prod.name}` : ''}\n${f.occasion ? `Occasion: ${f.occasion}\n` : ''}${f.quantity ? `Quantity: ${f.quantity}\n` : ''}${f.neededBy ? `Needed by: ${f.neededBy}\n` : ''}\n${f.message}`)
 
   async function submit(e) {
     e.preventDefault()
@@ -31,9 +31,8 @@ export default function Contact() {
       setState({ status: 'sent', error: '' })
       setF(empty)
     } catch (err) {
-      // Server unreachable or slow: hand the enquiry to WhatsApp so it is never lost.
+      // Server unreachable or slow: ask the visitor to send it on Instagram so it is never lost.
       if (err.status === 0 || err.status >= 500) {
-        window.open(wa, '_blank', 'noopener')
         setState({ status: 'fallback', error: '' })
       } else {
         setState({ status: 'error', error: err.message })
@@ -43,24 +42,23 @@ export default function Contact() {
 
   return (
     <>
-      <PageHead hindi="संपर्क" title="Contact & Custom Orders" sub="Tell us what you need. We usually reply on WhatsApp the fastest." />
+      <PageHead hindi="संपर्क" title="Contact & Custom Orders" sub="Tell us what you need. We usually reply on Instagram the fastest." />
       <div className="mx-auto grid max-w-5xl gap-8 px-4 md:grid-cols-5">
         <aside className="space-y-4 md:col-span-2">
-          <a href={waLink('Namaste Srajan-Sanduk!')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-6 py-4 font-semibold text-plum">Chat on WhatsApp</a>
+          <a {...igLink('Namaste Srajan-Sanduk!')} className="flex items-center justify-center gap-2 rounded-2xl bg-marigold px-6 py-4 font-semibold text-plum">Message us on Instagram</a>
           <div className="rounded-2xl border border-gold/30 bg-maroon/60 p-5 text-sm leading-relaxed">
-            <p><span className="text-gold">Phone / WhatsApp</span><br /><a className="underline" href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></p>
-            <p className="mt-3"><span className="text-gold">Instagram</span><br /><a className="underline" href={SITE.instagramUrl} target="_blank" rel="noreferrer">@{SITE.instagram}</a></p>
+            <p><span className="text-gold">Instagram</span><br /><a className="underline" href={SITE.instagramUrl} target="_blank" rel="noreferrer">@{SITE.instagram}</a></p>
             <p className="mt-3"><span className="text-gold">Location</span><br />{SITE.location}</p>
           </div>
         </aside>
 
         <form onSubmit={submit} className="space-y-4 rounded-3xl border border-gold/30 bg-maroon/60 p-6 md:col-span-3" noValidate={false}>
           {state.status === 'sent' && <p role="status" className="rounded-xl bg-leaf/30 p-3">Thank you! Your enquiry has reached us. We will reply soon.</p>}
-          {state.status === 'fallback' && <p role="status" className="rounded-xl bg-leaf/30 p-3">WhatsApp has opened with your details filled in. Press send there and we will reply soon.</p>}
+          {state.status === 'fallback' && <p role="status" className="rounded-xl bg-leaf/30 p-3">We could not reach our server. Tap "Send on Instagram instead" below, then paste your copied details into the chat.</p>}
           {state.status === 'error' && <p role="alert" className="rounded-xl bg-rani/25 p-3">{state.error}</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Your name" id="c-name"><input id="c-name" required maxLength={80} className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" /></Field>
-            <Field label="Phone / WhatsApp" id="c-phone"><input id="c-phone" required type="tel" pattern="[0-9+\- ]{7,20}" title="7 to 20 digits" className={inputCls} value={f.phone} onChange={set('phone')} autoComplete="tel" /></Field>
+            <Field label="Your phone number" id="c-phone"><input id="c-phone" required type="tel" pattern="[0-9+\- ]{7,20}" title="7 to 20 digits" className={inputCls} value={f.phone} onChange={set('phone')} autoComplete="tel" /></Field>
           </div>
           <Field label="Email (optional)" id="c-email"><input id="c-email" type="email" className={inputCls} value={f.email} onChange={set('email')} autoComplete="email" /></Field>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -76,7 +74,7 @@ export default function Contact() {
           <div aria-hidden="true" className="absolute -left-[9999px]"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
           <div className="flex flex-wrap gap-3">
             <button className={btnPrimary} disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
-            <a href={wa} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border-2 border-[#25D366] px-6 py-3 font-medium text-[#25D366] hover:bg-[#25D366]/10">Send on WhatsApp instead</a>
+            <a {...ig} className="inline-flex items-center rounded-full border-2 border-gold px-6 py-3 font-medium text-marigold hover:bg-rani/20">Send on Instagram instead</a>
           </div>
         </form>
       </div>

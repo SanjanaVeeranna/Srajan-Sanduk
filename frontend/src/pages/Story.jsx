@@ -1,6 +1,6 @@
 import PageHead from '../components/PageHead'
 import { Marigold, Diya } from '../components/Art'
-import { SITE, waLink } from '../data/site'
+import { SITE, igLink } from '../data/site'
 import { usePage } from '../lib/usePage'
 
 export default function Story() {
@@ -41,7 +41,7 @@ export default function Story() {
         </section>
         <section className="rounded-3xl border border-gold/50 bg-gradient-to-b from-wine to-night p-8 text-center">
           <h2 className="text-2xl">Want something made just for you?</h2>
-          <a href={waLink('Namaste Srajan-Sanduk! I would like to talk about a custom piece.')} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-plum">Say hello on WhatsApp</a>
+          <a {...igLink('Namaste Srajan-Sanduk! I would like to talk about a custom piece.')} className="mt-4 inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-plum">Say hello on Instagram</a>
         </section>
       </div>
     </>

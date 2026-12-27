@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ARCH_RADIUS, PhotoPlaceholder } from './Art'
-import { waProduct } from '../data/site'
+import { igProduct } from '../data/site'
 
 // Wide product card: photo on the left, details on the right. Used on the shop page.
 export default function ProductRow({ p }) {
@@ -18,7 +18,7 @@ export default function ProductRow({ p }) {
       <div className="col-span-2 flex min-w-0 flex-col sm:col-span-1 sm:col-start-2 sm:pb-1">
         <p className="text-sm leading-relaxed text-ivory/80 sm:mt-2 sm:text-[15px]">{p.description}</p>
         <div className="mt-4 flex flex-wrap gap-2 sm:mt-auto sm:pt-4">
-          <a href={waProduct(p)} target="_blank" rel="noreferrer" className="rounded-full bg-rani px-4 py-2 text-sm font-medium">Order on WhatsApp</a>
+          <a {...igProduct(p)} className="rounded-full bg-rani px-4 py-2 text-sm font-medium">Order on Instagram</a>
           <Link to={`/product/${p.id}`} className="rounded-full border border-gold/60 px-4 py-2 text-sm hover:bg-rani/20">Details</Link>
         </div>
       </div>

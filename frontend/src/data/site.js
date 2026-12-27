@@ -7,17 +7,21 @@ export const SITE = {
   hindi: 'हस्तनिर्मित',
   instagram: 'srajan.sanduk',
   instagramUrl: 'https://www.instagram.com/srajan.sanduk',
-  // WhatsApp number: country code + number, digits only
-  whatsapp: '919997037934',
-  phone: '+91 99970 37934',
+  // Opens a direct message to the Instagram account
+  dmUrl: 'https://ig.me/m/srajan.sanduk',
   location: 'Rudrapur, Uttarakhand',
 }
 
-export const waLink = (text) =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`
+// Instagram cannot pre-fill a message, so the text is copied for the customer to paste into the chat.
+export const igLink = (text) => ({
+  href: SITE.dmUrl,
+  target: '_blank',
+  rel: 'noreferrer',
+  onClick: () => { navigator.clipboard?.writeText(text).catch(() => {}) },
+})
 
-export const waProduct = (p) =>
-  waLink(`Namaste Srajan-Sanduk! I'd like to order:\n\n${p.name}\n\nPlease share colour/size options.`)
+export const igProduct = (p) =>
+  igLink(`Namaste Srajan-Sanduk! I'd like to order:\n\n${p.name}\n\nPlease share colour/size options.`)
 
 // Each category needs an `image` (photo in /public/products).
 export const CATEGORIES = [
@@ -58,9 +62,9 @@ export const PRODUCTS = [
 
 export const STEPS = [
   { n: '१', title: 'Pick a treasure', text: 'Browse the Sanduk and choose what you love. More colours and sizes are available on request.' },
-  { n: '२', title: 'Tap to WhatsApp', text: 'Your product details are pre-filled in the message. Add your colour, size and date.' },
+  { n: '२', title: 'Message on Instagram', text: 'Your product details are copied for you. Paste them in the chat and add your colour, size and date.' },
   { n: '३', title: 'We craft it', text: 'Each piece is stitched by hand to your colour, size and date.' },
-  { n: '४', title: 'Delivered with care', text: 'We confirm the details, delivery and payment with you on WhatsApp.' },
+  { n: '४', title: 'Delivered with care', text: 'We confirm the details, delivery and payment with you on Instagram.' },
 ]
 
 export const PROCESS = [
@@ -74,11 +78,11 @@ export const PROCESS = [
 export const TESTIMONIALS = []
 
 export const FAQS = [
-  { q: 'How do I place an order?', a: 'Tap "Order on WhatsApp" on any product. The product details are filled in for you. You can also use the enquiry form.' },
+  { q: 'How do I place an order?', a: 'Tap "Order on Instagram" on any product. The product details are copied for you, so just paste them in the chat and send. You can also use the enquiry form.' },
   { q: 'Can I get a different colour or size?', a: 'Yes. Most pieces are made to order, so colours, sizes and fabrics can be customised.' },
   { q: 'Do you take bulk orders and return gifts?', a: 'Yes. Thali posh and chowki covers make lovely return gifts for weddings and festivals. Message us with the quantity and date.' },
-  { q: 'How long does an order take?', a: 'It depends on the piece and the season. Tell us the date you need it by on WhatsApp and we will confirm. Please order early for festivals.' },
-  { q: 'Is online payment available?', a: 'Not yet. We confirm the order and share payment details on WhatsApp.' },
+  { q: 'How long does an order take?', a: 'It depends on the piece and the season. Tell us the date you need it by on Instagram and we will confirm. Please order early for festivals.' },
+  { q: 'Is online payment available?', a: 'Not yet. We confirm the order and share payment details on Instagram.' },
 ]
 
 export const COLLECTIONS = [

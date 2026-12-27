@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { COLLECTIONS, PRODUCTS, waLink, waProduct } from '../data/site'
+import { COLLECTIONS, PRODUCTS, igLink, igProduct } from '../data/site'
 import { Marigold, ARCH_RADIUS } from '../components/Art'
 import { inputCls } from '../components/Field'
 import { usePage } from '../lib/usePage'
@@ -12,7 +12,7 @@ export default function Collections() {
   const [qty, setQty] = useState(''), [date, setDate] = useState(''), [what, setWhat] = useState('')
   const c = COLLECTIONS.find((x) => x.id === active)
   const items = c.ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean)
-  const bulk = waLink(`Namaste Srajan-Sanduk! I would like a bulk / return gift order.\n\nCollection: ${c.name}\nItem: ${what || 'Not decided'}\nQuantity: ${qty || 'Not decided'}\nNeeded by: ${date || 'Not decided'}`)
+  const bulk = igLink(`Namaste Srajan-Sanduk! I would like a bulk / return gift order.\n\nCollection: ${c.name}\nItem: ${what || 'Not decided'}\nQuantity: ${qty || 'Not decided'}\nNeeded by: ${date || 'Not decided'}`)
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -43,7 +43,7 @@ export default function Collections() {
             <h2 className="mt-2 text-2xl">{c.name}</h2>
             <p className="mt-2 text-ivory/85">{c.text}</p>
             <ul className="mt-3 space-y-1 text-sm text-ivory/80">{c.tips.map((t) => <li key={t}>✦ {t}</li>)}</ul>
-            <a href={waLink(`Namaste Srajan-Sanduk! I am planning for ${c.name}.`)} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-plum">Plan it on WhatsApp</a>
+            <a {...igLink(`Namaste Srajan-Sanduk! I am planning for ${c.name}.`)} className="mt-4 inline-block rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-plum">Plan it on Instagram</a>
           </div>
           <ul className="grid content-start gap-3 sm:grid-cols-2 md:col-span-3">
             {items.map((p) => (
@@ -53,7 +53,7 @@ export default function Collections() {
                 </Link>
                 <div className="min-w-0">
                   <Link to={`/product/${p.id}`} className="block text-[15px] leading-snug hover:text-marigold">{p.name}</Link>
-                  <a href={waProduct(p)} target="_blank" rel="noreferrer" className="mt-2 inline-block rounded-full bg-rani px-3 py-1 text-xs font-medium">Order</a>
+                  <a {...igProduct(p)} className="mt-2 inline-block rounded-full bg-rani px-3 py-1 text-xs font-medium">Order</a>
                 </div>
               </li>
             ))}
@@ -62,13 +62,13 @@ export default function Collections() {
       </AnimatePresence>
 
       {/* bulk strip */}
-      <form onSubmit={(e) => { e.preventDefault(); window.open(bulk, '_blank', 'noopener') }} aria-labelledby="bulk"
+      <form onSubmit={(e) => { e.preventDefault(); bulk.onClick(); window.open(bulk.href, '_blank', 'noopener') }} aria-labelledby="bulk"
         className="mt-5 grid items-end gap-3 rounded-3xl border border-gold/50 bg-maroon/70 p-4 sm:p-5 md:grid-cols-[1.2fr_2fr_.8fr_1fr_auto]">
         <div><p className="text-xs tracking-[0.25em] text-gold">उपहार</p><h2 id="bulk" className="text-xl leading-tight">Bulk & return gifts</h2></div>
         <label className="text-sm"><span className="sr-only">What would you like</span><input className={inputCls} value={what} onChange={(e) => setWhat(e.target.value)} placeholder="e.g. thali posh set of 50" /></label>
         <label className="text-sm"><span className="sr-only">Quantity</span><input type="number" min="1" className={inputCls} value={qty} onChange={(e) => setQty(e.target.value)} placeholder="Qty" /></label>
         <label className="text-sm"><span className="sr-only">Needed by</span><input type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} /></label>
-        <button className="rounded-full bg-[#25D366] px-5 py-3 font-semibold text-plum">WhatsApp us</button>
+        <button className="rounded-full bg-marigold px-5 py-3 font-semibold text-plum">Message us</button>
       </form>
     </div>
   )

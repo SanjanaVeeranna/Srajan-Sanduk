@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PhotoPlaceholder, ARCH_RADIUS } from './Art'
-import { waProduct } from '../data/site'
+import { igProduct } from '../data/site'
 
 export default function ProductCard({ p }) {
   return (
@@ -17,7 +17,7 @@ export default function ProductCard({ p }) {
           <span className="self-center rounded-full bg-turq/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">{p.tag}</span>
           <h3 className="mt-2 flex min-h-[3.6rem] items-center justify-center text-[15px] leading-snug">{p.name}</h3>
           <div className="mt-auto flex items-center justify-center gap-2 pt-3">
-            <a href={waProduct(p)} target="_blank" rel="noreferrer" className="w-full whitespace-nowrap rounded-full bg-rani px-2 py-2 text-center text-[12px] xl:text-[13px] font-medium text-ivory transition hover:bg-rani/85">Order on WhatsApp</a>
+            <a {...igProduct(p)} className="w-full whitespace-nowrap rounded-full bg-rani px-2 py-2 text-center text-[12px] xl:text-[13px] font-medium text-ivory transition hover:bg-rani/85">Order on Instagram</a>
           </div>
         </div>
       </div>

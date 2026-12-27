@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Sanduk, ToranDivider, RangoliLine, Diya, Marigold, Mandala } from '../components/Art'
 import Drawers from '../components/Drawers'
 import ProductCard from '../components/ProductCard'
-import { PRODUCTS, STEPS, PROCESS, TESTIMONIALS, FAQS, SITE, waLink } from '../data/site'
+import { PRODUCTS, STEPS, PROCESS, TESTIMONIALS, FAQS, SITE, igLink } from '../data/site'
 
 const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.6 } }
 
@@ -64,11 +64,11 @@ export default function Home() {
               ))}
             </ul>
             <p className="mx-auto mt-5 hidden max-w-md border-l-2 border-gold/60 pl-3 text-left text-sm leading-relaxed text-ivory/75 md:mx-0 md:block">
-              Every piece is cut, stitched and finished by hand, made to order for your puja, festival or celebration. Share your colour, size and date on WhatsApp, and we will make it just for you.
+              Every piece is cut, stitched and finished by hand, made to order for your puja, festival or celebration. Share your colour, size and date on Instagram, and we will make it just for you.
             </p>
             <div className="mt-6 flex flex-nowrap justify-center gap-2 sm:gap-3 md:justify-start">
               <Link to="/shop" className="whitespace-nowrap rounded-full bg-rani px-4 py-2.5 text-sm font-medium text-ivory shadow-md transition hover:-translate-y-0.5 sm:px-6 sm:py-3 sm:text-base">Explore the Sanduk</Link>
-              <a href={waLink('Namaste Srajan-Sanduk! I have a custom order in mind.')} target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full border-2 border-gold px-4 py-2.5 text-sm font-medium transition hover:bg-rani/30 sm:px-6 sm:py-3 sm:text-base"><span className="sm:hidden">Custom order</span><span className="hidden sm:inline">Custom order on WhatsApp</span></a>
+              <a {...igLink('Namaste Srajan-Sanduk! I have a custom order in mind.')} className="whitespace-nowrap rounded-full border-2 border-gold px-4 py-2.5 text-sm font-medium transition hover:bg-rani/30 sm:px-6 sm:py-3 sm:text-base"><span className="sm:hidden">Custom order</span><span className="hidden sm:inline">Custom order on Instagram</span></a>
             </div>
           </div>
           <button onClick={() => setOpen(!open)} aria-label={open ? 'Close the Sanduk' : 'Open the Sanduk'} className="relative cursor-pointer">
@@ -164,7 +164,7 @@ export default function Home() {
             <Marigold size={56} />
             <h2 className="mt-3 text-2xl sm:text-3xl">Something special in mind?</h2>
             <p className="mx-auto mt-2 max-w-sm text-ivory/85">Tell us the colour, size and date. We will make it just for you.</p>
-            <a href={waLink('Namaste Srajan-Sanduk! I have a custom order in mind.')} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-plum">Start a custom order</a>
+            <a {...igLink('Namaste Srajan-Sanduk! I have a custom order in mind.')} className="mt-5 inline-block rounded-full bg-marigold px-7 py-3 font-semibold text-plum">Start a custom order</a>
           </div>
         </div>
       </section>

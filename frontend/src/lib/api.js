@@ -18,7 +18,7 @@ async function request(method, path, body, timeoutMs = 20000) {
     })
   } catch {
     clearTimeout(timer)
-    throw new ApiError(0, 'Could not reach the server. Please try again, or use WhatsApp.')
+    throw new ApiError(0, 'Could not reach the server. Please try again, or message us on Instagram.')
   }
   clearTimeout(timer)
   if (res.status === 204) return null

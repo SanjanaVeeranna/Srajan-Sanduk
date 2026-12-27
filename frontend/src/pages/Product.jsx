@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { PRODUCTS, waProduct } from '../data/site'
+import { PRODUCTS, igProduct } from '../data/site'
 import { ARCH_RADIUS } from '../components/Art'
 import ProductCard from '../components/ProductCard'
 import { usePage } from '../lib/usePage'
@@ -7,7 +7,7 @@ import { usePage } from '../lib/usePage'
 export default function Product() {
   const { id } = useParams()
   const p = PRODUCTS.find((x) => x.id === id)
-  usePage(p ? p.name : 'Not found', p ? `${p.name}. Handmade by Srajan-Sanduk. Order on WhatsApp.` : undefined)
+  usePage(p ? p.name : 'Not found', p ? `${p.name}. Handmade by Srajan-Sanduk. Order on Instagram.` : undefined)
 
   if (!p) return (
     <section className="mx-auto max-w-md px-4 py-24 text-center">
@@ -30,9 +30,9 @@ export default function Product() {
           <span className="rounded-full bg-turq/80 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider">{p.tag}</span>
           <h1 className="mt-3 text-3xl sm:text-4xl">{p.name}</h1>
           <p className="mt-3 text-ivory/85">{p.description}</p>
-          <p className="mt-2 text-ivory/70">Handmade to order. Share your colour, size and date on WhatsApp and we will confirm the details.</p>
+          <p className="mt-2 text-ivory/70">Handmade to order. Share your colour, size and date on Instagram and we will confirm the details.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={waProduct(p)} target="_blank" rel="noreferrer" className="rounded-full bg-[#25D366] px-6 py-3 font-semibold text-plum">Order on WhatsApp</a>
+            <a {...igProduct(p)} className="rounded-full bg-marigold px-6 py-3 font-semibold text-plum">Order on Instagram</a>
             <Link to="/contact" className="rounded-full border border-gold/50 px-6 py-3 hover:bg-rani/20">Send an enquiry</Link>
           </div>
         </div>
